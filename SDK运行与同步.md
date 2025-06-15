@@ -27,7 +27,7 @@ cd build/examples/GigeCam
 ./gige_cam
 ```
 
-## 运行工业相机ROS2节点
+## 运行ROS2-Node
 ```bash
 # 创建工作空间目录
 mkdir -p ~/ros2_ws/src
