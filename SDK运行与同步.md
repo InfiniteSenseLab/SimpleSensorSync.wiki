@@ -30,8 +30,13 @@ cd build/examples/GigeCam
 ```bash
   sudo apt-get install ros-${ROS_DISTRO}-imu-tools
 ```
+### 内部IMU自带航姿计算
+时间同步板搭载了最新推出的ICM42688P，为了方便非紧耦合算法的使用，提供基于6轴IMU的航姿解算功能。
+![姿态估计](https://github.com/user-attachments/assets/d21e6a10-c017-4c85-8760-4a26a0f28523)
+![imu_data](https://github.com/user-attachments/assets/893f6ed2-8aad-4f7a-9189-0ad611697ca2)
 
-#
+# ROS2
+# 编译与运行
 
 ##  使用SDKC++开发的基本流程如下：
 ```C++
