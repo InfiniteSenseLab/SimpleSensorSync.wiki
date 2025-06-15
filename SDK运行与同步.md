@@ -28,6 +28,7 @@ cd build/examples/GigeCam
 ```
 
 ## 运行ROS2-Node
+### 创建空间并运行
 ```bash
 # 创建工作空间目录
 mkdir -p ~/ros2_ws/src
@@ -53,9 +54,12 @@ cd build/infinite_sense/example/GigeCam
 ros2 topic echo /imu_1
 ```
 ### 查看姿态（基于 ICM42688P 航姿解算）
-时间同步板搭载 ICM42688P 6轴 IMU，支持内部姿态解算，适用于非紧耕合应用。可在 rviz2 中查看。
+时间同步板搭载 ICM42688P 6轴 IMU，支持姿态解算，适用于非紧耦合方案应用，可在 rviz2 中查看。
 ```bash
   sudo apt-get install ros-${ROS_DISTRO}-imu-tools
+  # 启动rivz2
+  rviz2
+  # rviz2 中订阅话题 /imu_1
 ```
 <p align="center">
   <img src="https://github.com/user-attachments/assets/d21e6a10-c017-4c85-8760-4a26a0f28523" width="400">
