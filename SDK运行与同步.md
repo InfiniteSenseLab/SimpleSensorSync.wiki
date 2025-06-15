@@ -48,12 +48,12 @@ cd build/infinite_sense/example/GigeCam
 
 ![图片](https://github.com/user-attachments/assets/88f8b928-35ca-4fe0-8c03-e617978e6c1d)
 
-### 查看IMU数据
+### 打印原始 IMU 数据
 ``` bash
 ros2 topic echo /imu_1
 ```
-### 内部IMU自带航姿计算
-时间同步板搭载了最新推出的ICM42688P，为了方便非紧耦合算法的使用，提供基于6轴IMU的航姿解算功能。rviz2中查看当前姿态。
+### 查看姿态（基于 ICM42688P 航姿解算）
+时间同步板搭载 ICM42688P 6轴 IMU，支持内部姿态解算，适用于非紧耕合应用。可在 rviz2 中查看。
 ```bash
   sudo apt-get install ros-${ROS_DISTRO}-imu-tools
 ```
