@@ -36,8 +36,6 @@ cd build/examples/GigeCam
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/d21e6a10-c017-4c85-8760-4a26a0f28523" width="400">
-  <br>
-  <img src="https://github.com/user-attachments/assets/893f6ed2-8aad-4f7a-9189-0ad611697ca2" width="400">
 </p>
 
 
