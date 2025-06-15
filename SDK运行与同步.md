@@ -32,7 +32,7 @@ cd build/examples/GigeCam
 # 创建工作空间目录
 mkdir -p ~/ros2_ws/src
 cd ~/ros2_ws/src
-# 克隆工业相机驱动仓库（请替换为你的相机驱动仓库）
+# 下载代码
 git clone git@github.com:InfiniteSenseLab/SimpleSync.git
 # 返回工作空间根目录
 cd ~/ros2_ws
