@@ -28,30 +28,24 @@ cd build/examples/GigeCam
 ```
 
 ## 运行工业相机ROS2节点
-```
+```bash
 # 创建工作空间目录
 mkdir -p ~/ros2_ws/src
 cd ~/ros2_ws/src
-
 # 克隆工业相机驱动仓库（请替换为你的相机驱动仓库）
 git clone git@github.com:InfiniteSenseLab/SimpleSync.git
-
 # 返回工作空间根目录
 cd ~/ros2_ws
-
 # 编译工作空间
 colcon build
-
 # 加载环境变量
 source install/setup.bash
-
 # 找到运行节点
 cd build/infinite_sense/example/GigeCam
-
 # 启动ROS2节点
 ./gige_cam_ros2
-
 ```
+
 ![图片](https://github.com/user-attachments/assets/88f8b928-35ca-4fe0-8c03-e617978e6c1d)
 
 
