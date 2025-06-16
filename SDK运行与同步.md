@@ -8,7 +8,7 @@ cmake ..
 make -j
 ```
 # 编译运行
-## 运行监听节点(可选)
+## 内部话题监听节点(可选)
 运行内部话题监听，可以帮助检查是否有数据接收，数据频率是否正常等问题，其中monitor也可显示SDK内部Topic的名称，帮助快速找到对应话题。
 ```bash
 cd build/tools
@@ -20,14 +20,14 @@ cd build/tools
 
 其中，cam_1_trigger (num: 20) 表示图像触发信号，cam_1 (num: 20) 表示图像帧数据。num表示一秒内接收的图像帧数，即频率为20Hz。
 
-## 运行基础例程
+## 基础例程
 ### 运行精简版本Demo
 ```bash
 cd build/examples/GigeCam
 ./gige_cam
 ```
 
-## 运行ROS2例程
+## ROS2例程
 ### 创建空间并运行
 ```bash
 # 创建工作空间目录
@@ -65,4 +65,4 @@ ros2 topic echo /imu_1
   <img src="https://github.com/user-attachments/assets/d21e6a10-c017-4c85-8760-4a26a0f28523" width="400">
 </p>
 
-## 运行ROS1例程
+## ROS1例程
