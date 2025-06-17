@@ -26,6 +26,7 @@ cd build/tools
 cd build/examples/NetCam
 ./net_cam
 ```
+![image](https://github.com/user-attachments/assets/8a4aadb8-dab8-4072-860c-1c487911afec)
 
 ## ROS2例程
 ### 创建空间并运行
