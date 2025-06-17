@@ -23,8 +23,8 @@ cd build/tools
 ## 基础例程
 ### 运行精简版本Demo
 ```bash
-cd build/examples/GigeCam
-./gige_cam
+cd build/examples/NetCam
+./net_cam
 ```
 
 ## ROS2例程
