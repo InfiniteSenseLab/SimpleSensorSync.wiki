@@ -46,8 +46,7 @@ cd install/infinite_sense/lib/net_cam
 # 启动ROS2节点
 ./net_cam_ros2
 ```
-
-![图片](https://github.com/user-attachments/assets/88f8b928-35ca-4fe0-8c03-e617978e6c1d)
+![image](https://github.com/user-attachments/assets/c87c3428-240b-4e54-937e-5687d41b3d44)
 
 ### 打印原始 IMU 数据
 ``` bash
