@@ -1,6 +1,6 @@
 # 下载安装
 ```bash
-sudo apt-get install libzmq3-dev # 安装ZeroMQ(可选)
+sudo apt-get install libzmq3-dev
 git clone git@github.com:InfiniteSenseLab/SimpleSensorSync.git -b main
 cd SimpleSync
 mkdir build && cd build
