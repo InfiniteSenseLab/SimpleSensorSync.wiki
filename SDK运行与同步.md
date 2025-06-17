@@ -42,9 +42,9 @@ colcon build
 # 加载环境变量
 source install/setup.bash
 # 找到运行节点
-cd build/infinite_sense/example/GigeCam
+cd install/infinite_sense/lib/net_cam
 # 启动ROS2节点
-./gige_cam_ros2
+./net_cam_ros2
 ```
 
 ![图片](https://github.com/user-attachments/assets/88f8b928-35ca-4fe0-8c03-e617978e6c1d)
