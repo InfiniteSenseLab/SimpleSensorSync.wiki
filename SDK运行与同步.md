@@ -7,7 +7,16 @@ mkdir build && cd build
 cmake ..
 make -j
 ```
-# 编译运行
+# 例程
+
+## 基础例程
+### 运行精简版本Demo
+```bash
+cd build/examples/NetCam
+./net_cam
+```
+![image](https://github.com/user-attachments/assets/8a4aadb8-dab8-4072-860c-1c487911afec)
+
 ## 内部话题监听节点(可选)
 运行内部话题监听，可以帮助检查是否有数据接收，数据频率是否正常等问题，其中monitor也可显示SDK内部Topic的名称，帮助快速找到对应话题。
 ```bash
@@ -20,13 +29,6 @@ cd build/tools
 
 其中，cam_1_trigger (num: 20) 表示图像触发信号，cam_1 (num: 20) 表示图像帧数据。num表示一秒内接收的图像帧数，即频率为20Hz。
 
-## 基础例程
-### 运行精简版本Demo
-```bash
-cd build/examples/NetCam
-./net_cam
-```
-![image](https://github.com/user-attachments/assets/8a4aadb8-dab8-4072-860c-1c487911afec)
 
 ## ROS2例程
 ### 创建空间并运行
@@ -66,3 +68,60 @@ ros2 topic echo /imu_1
 </p>
 
 ## ROS1例程
+
+# 传感器同步效果验证
+
+在正确连接传感器以及正确运行SDK的状态下，传感器将会被正确同步，可以通过如下一些方法进行验证
+
+## 1. 多相机之间的同步验证
+
+方法1：
+
+1. 设置相机的频率为低频，例如1Hz, 然后多个相机平行放置
+2. 使用相机软件打开多路相机
+3. 在镜头前晃动物体，观察采集得到的多张图像中运动物体的位置是否一致。
+
+![Screenshot from 2025-06-22 13-10-45](https://github.com/user-attachments/assets/07a2b95c-616e-4361-ad59-4c119013a05c)
+
+方法2：
+1. 设置相机的频率为低频，例如1Hz, 然后多个相机平行放置
+2. 使用相机软件打开多路相机
+3. 用手机或者其他设备显示一个快速变化的时钟，观察多个相机拍到的时间是否是一致的
+
+
+## 2. 雷达同步验证
+
+1. 连接雷达和同步板的线
+2. 运行SDK
+3. 打开雷达的软件或者上位机查看同步状态
+
+这里以MID360为例，正确同步的状态如下
+
+![image](https://github.com/user-attachments/assets/44c5ac3b-42fb-471f-9612-73bb6510e528)
+
+
+## 3. 相机和雷达时间同步
+
+这里必须要引入ROS等时间统计工具，这里以ROS1为例。
+
+1. 录制相机和雷达时间戳
+
+```
+rosbag record -O lidar_camera /相机topic /雷达topic
+```
+
+2. 查看时间戳
+
+```
+rqt_bag lidar_camera.bag
+```
+
+3. 雷达和相机的时间是一致且对齐的
+
+类似下图：
+![image](https://github.com/user-attachments/assets/db6fe3a9-87f8-4ea2-9f20-0c2e3b7e7862)
+
+
+
+
+
