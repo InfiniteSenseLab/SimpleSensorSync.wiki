@@ -97,7 +97,7 @@ ros2 topic echo /imu_1
 
 这里以MID360为例，正确同步的状态如下
 
-<img width="2560" height="1512" alt="图片" src="https://github.com/user-attachments/assets/6f19b18b-d045-4f7d-91db-5110022240c7" />
+<img width="800" height="400" alt="图片" src="https://github.com/user-attachments/assets/6f19b18b-d045-4f7d-91db-5110022240c7" />
 
 
 ## 3. 相机和雷达时间同步
