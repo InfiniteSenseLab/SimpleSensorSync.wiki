@@ -67,8 +67,6 @@ ros2 topic echo /imu_1
   <img src="https://github.com/user-attachments/assets/d21e6a10-c017-4c85-8760-4a26a0f28523" width="400">
 </p>
 
-## ROS1例程
-
 # 传感器同步效果验证
 
 在正确连接传感器以及正确运行SDK的状态下，传感器将会被正确同步，可以通过如下一些方法进行验证
