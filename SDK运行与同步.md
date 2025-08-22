@@ -105,7 +105,7 @@ ros2 topic echo /imu_1
 1. 录制相机和雷达时间戳
 
 ```
-rosbag record -O lidar_camera /相机topic /雷达topic
+rosbag record --use-header-time -O lidar_camera /相机topic /雷达topic  
 ```
 
 2. 查看时间戳
