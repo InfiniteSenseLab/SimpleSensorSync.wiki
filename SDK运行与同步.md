@@ -1,6 +1,6 @@
 # 下载安装
 ```bash
-sudo apt-get install libzmq3-dev
+sudo apt-get install libzmq3-dev #默认版本4.3.4
 git clone git@github.com:InfiniteSenseLab/SimpleSensorSync.git -b main
 cd SimpleSync
 mkdir build && cd build
