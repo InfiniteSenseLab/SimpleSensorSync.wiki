@@ -2,8 +2,8 @@
 
 为了避免使用中的问题，我们强烈建议按照如下的顺序配置并使用本产品！！
 
-1. 烧写最新的固件
-2. 根据需求配置参数
+1. [烧写最新的固件](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E5%9B%BA%E4%BB%B6%E7%83%A7%E5%BD%95%E4%B8%8E%E9%85%8D%E7%BD%AE#1-%E6%9B%B4%E6%96%B0%E5%9B%BA%E4%BB%B6v4)
+2. [根据需求配置参数](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E5%9B%BA%E4%BB%B6%E7%83%A7%E5%BD%95%E4%B8%8E%E9%85%8D%E7%BD%AE#2-%E9%85%8D%E7%BD%AE%E5%90%8C%E6%AD%A5%E6%9D%BF%E5%8F%82%E6%95%B0)
 3. 最小SDK启动
 4. 连接传感器设备硬件
 5. 验证传感器设备的同步
