@@ -1,4 +1,39 @@
-# 下载安装
+# 1. 通信方式的选择：串口 or 网口
+
+同步板支持串口和网口两种通信方式，实现
+1. 在SDK中获取当前系统的基准时间并且与同步板进行实时的软件时间对齐
+2. 实时获取IO脉冲触发的时刻，以及IMU的反馈数据。
+
+其中，
+- Type-C的串口同时支持供电和通信，使用简单方法。但是受限于串口通信的波特率，软件同步精度较低，并且目前最高以30Hz频率实时获取IO触发时刻。
+- 网口不支持供电，需要用串口供电或者12V电源供电，但是通信速度高、时间同步精度高，最高测试100Hz的频率获取IO触发时刻。
+
+> 在之前的文档中，考虑到测试的便捷性，我们全都默认使用串口进行同步。但是在硬件支持的情况下，我们**强烈建议使用网口作为通信方式，获取最高的精度和运行效率**。
+
+> 注意 ！！！！：一旦同步板在硬件上接了网口，串口的功能将会被禁用，直到断电重启。因此如果同时接入网口和串口，只会使用网口，并且只能使用网口对应的SDK。
+
+## 1.2 网口的配置方法
+
+当网线插入同步板后,同步板重新上电后会**自动使用网口传输信息**.
+如果同步板IP配置为192.168.1.188.则可以通过ping查看网口配置是否成功或者同步板是否在线.
+```
+ ping 192.168.1.188
+```
+用户可以使用nc指令查看上传的数据，Linux中nc命令是一个功能强大的网络工具，全称是netcatz.  
+
+``` bash
+sudo apt-get install netcat #下载
+```
+打开任意终端，并输入以下指令：
+```bash
+# 使用前修改主机IP为192.168.1.xxx。(同一网段内即可)
+# 192.168.1.188 8888 表示同步板的IP地址和端口
+echo “Hello InfiniteSense” | nc -u 192.168.1.188 8888 
+```
+![image](https://github.com/user-attachments/assets/7c851b55-bf8f-452d-8e57-0e57d0be5fd6)
+
+# 2. SDK 下载安装
+
 ```bash
 sudo apt-get install libzmq3-dev #默认版本4.3.4
 git clone git@github.com:InfiniteSenseLab/SimpleSensorSync.git -b main
@@ -7,6 +42,13 @@ mkdir build && cd build
 cmake ..
 make -j
 ```
+
+> 如果git clone 命令报错，无法下载。可以直接在[本项目](https://github.com/InfiniteSenseLab/SimpleSensorSync) 页面中的Code/Download ZIP 按键下载。
+
+# 3. 使用示例
+
+
+
 # 例程
 
 ## 基础例程
