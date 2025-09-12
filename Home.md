@@ -8,7 +8,7 @@
 4. [连接传感器设备硬件](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4)
 5. 验证传感器设备的同步([雷达](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E9%9B%B7%E8%BE%BE%E7%B1%BB), [相机](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E7%9B%B8%E6%9C%BA%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%96%B9%E6%B3%95), [IMU](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#imu%E6%97%B6%E9%97%B4%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81))
 6. 循环4,5步骤直到所有传感器满足同步需求
-7. 根据需求运行ROS版本的SDK、或者二次开发SDK读取特殊的传感器
+7. [根据需求运行不同版本的SDK](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/SDK%E8%BF%90%E8%A1%8C%E4%B8%8E%E5%90%8C%E6%AD%A5)
 8. ROS录制数据包，查看时间戳信息是否满足要求
 
 ## 📁 核心功能介绍
