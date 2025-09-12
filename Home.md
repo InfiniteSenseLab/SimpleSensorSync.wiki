@@ -5,7 +5,7 @@
 1. [烧写最新的固件](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E5%9B%BA%E4%BB%B6%E7%83%A7%E5%BD%95%E4%B8%8E%E9%85%8D%E7%BD%AE#1-%E6%9B%B4%E6%96%B0%E5%9B%BA%E4%BB%B6v4)
 2. [根据需求配置参数](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E5%9B%BA%E4%BB%B6%E7%83%A7%E5%BD%95%E4%B8%8E%E9%85%8D%E7%BD%AE#2-%E9%85%8D%E7%BD%AE%E5%90%8C%E6%AD%A5%E6%9D%BF%E5%8F%82%E6%95%B0)
 3. [最小SDK启动](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E5%9B%BA%E4%BB%B6%E7%83%A7%E5%BD%95%E4%B8%8E%E9%85%8D%E7%BD%AE#3-%E6%9C%80%E5%B0%8Fsdk%E5%90%AF%E5%8A%A8)
-4. 连接传感器设备硬件
+4. [连接传感器设备硬件](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4)
 5. 验证传感器设备的同步
 6. 循环4,5步骤直到所有传感器满足同步需求
 7. 根据需求运行ROS版本的SDK、或者二次开发SDK读取特殊的传感器
