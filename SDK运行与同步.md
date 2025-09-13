@@ -117,7 +117,51 @@ make -j
 
 ### 3.2 MID360和多个USB免驱相机同步
 
+首先参考，[3.1 多个USB免驱相机与同步板的IMU构成VIO系统](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/SDK%E8%BF%90%E8%A1%8C%E4%B8%8E%E5%90%8C%E6%AD%A5#31-%E5%A4%9A%E4%B8%AAusb%E5%85%8D%E9%A9%B1%E7%9B%B8%E6%9C%BA%E4%B8%8E%E5%90%8C%E6%AD%A5%E6%9D%BF%E7%9A%84imu%E6%9E%84%E6%88%90vio%E7%B3%BB%E7%BB%9F)，完成相机的同步功能。
+
+**唯一不同的在于配置参数中将内部IMU禁用**。 也就是`bool onboard_imu = true;// 使用内部IMU` 修改为 `false`。我们建议使用MID360内部的IMU传感器而不是板载的IMU。
+
+运行SDK后，按照[之前的教程](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E9%9B%B7%E8%BE%BE%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%B5%81%E7%A8%8B)验证雷达是否正确同步即可。
+
+这种同步方式对雷达的同步满足大多数的同步应用需求，其**时间戳信号来源是一致的，但是并不是在同一时刻采集的。**
+而特殊的FAST-LIVO同步方式将在下面描述。
+
 ### 3.3 MID360和多个USB免驱相机同步——FAST-LIVO 方式
+
+FAST-LIVO 的同步方式是特殊的，其要求时间戳信号来源是一致的，并且相机和雷达在同一个时刻采集的数据进行关联。因此，雷达和相机的时间戳会是一模一样的对应上的。
+
+**准备工作**
+
+1. 正确接线并且设置的相机触发频率为**10Hz**,并且用上位机软件观察，[确保相机正确触发](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E7%9B%B8%E6%9C%BA%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%96%B9%E6%B3%95)。
+2. 正确接线，运行同步板提供的SDK, 打开雷达上位机软件后，出现[GPS同步的标识](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E9%9B%B7%E8%BE%BE%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%B5%81%E7%A8%8B)
+
+**雷达驱动运行**
+
+官方的Livox驱动不能直接使用，需要使用原作者修改之后的[Livox驱动](https://github.com/xuankuzcr/LIV_handhold.git)
+
+**SDK修改**
+
+如果使用ROS1操作系统，打开 `example/VideoCam_LVI/main_ros.cpp` 文件，若使用ROS2操作系统则打开 `example/VideoCam2_LVI/main_ros2.cpp`文件。
+
+参考 [3.2 MID360和多个USB免驱相机同步](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/SDK%E8%BF%90%E8%A1%8C%E4%B8%8E%E5%90%8C%E6%AD%A5#32-mid360%E5%92%8C%E5%A4%9A%E4%B8%AAusb%E5%85%8D%E9%A9%B1%E7%9B%B8%E6%9C%BA%E5%90%8C%E6%AD%A5) 修改配置参数。
+
+重新编译SDK并运行
+
+```shell
+# 设备权限(选择串口同步才需要）
+sudo chmod 777 /dev/ttyACM*
+# 进入编译目录
+cd SimpleSensorSync/build
+# 编译
+make -j
+# 运行ROS1 SDK 
+./example/VideoCam_LVI/video_cam_ros
+# 运行ROS2 SDK 
+./example/VideoCam_LVI/video_cam_ros2
+```
+
+#### 同步结果验证
+
 
 ### 3.4 多个工业相机与同步板的IMU构成VIO系统
 
