@@ -50,16 +50,85 @@ make -j
 由于不同的传感器同步组合较多，我们提供一些常用的示例参考。满足如下传感器同步需求的可以直接跳转到对应部分，我们也会不断更新，以提供更多的解决方案示例。
 
 使用示例
-1. 多个海康/大恒/大华工业相机与同步板的IMU构成VIO系统
-2. 多个USB免驱相机与同步板的IMU构成VIO系统
-3. MID360 和 多个海康/大恒/大华工业相机同步
-4. MID360 和 多个海康/大恒/大华工业相机同步——FAST-LIVO 方案
-6. MID360 和  多个USB免驱相机 同步——FAST-LIVO 方案
-7. 速腾雷达和多个工业相机同步
-8. 速腾雷达和多个USB免驱相机同步
-9. 外部触发高性能IMU和多个海康/大恒/大华工业相机构成VIO系统
+1. 多个USB免驱相机与同步板的IMU构成VIO系统
+2. MID360和多个USB免驱相机同步
+3. MID360和多个USB免驱相机同步——FAST-LIVO 方式
+4. 多个工业相机与同步板的IMU构成VIO系统
+5. MID360和多个工业相机同步
+6. MID360和多个工业相机同步——FAST-LIVO 方式
+7. 多个工业相机和脉冲触发的外部IMU同步
+
+TODO
+8. 速腾雷达和多个工业相机同步
+9. 速腾雷达和多个USB免驱相机同步
+
 
 > 对于在使用示例之外的同步需求，都是能够满足的。这是由于我们的SDK是开源的、支持二次开发的，因此需要用户具有一定的开发能力。如果有需要可以联系对应的技术支持，我们也会在不断满足用户的需求的同时扩展我们的示例库。
+
+## 同步示例
+
+### 3.1 多个USB免驱相机与同步板的IMU构成VIO系统
+
+如果使用ROS1操作系统，打开 `example/VideoCam/main_ros.cpp` 文件，若使用ROS2操作系统则打开 `example/VideoCam/main_ros2.cpp`文件。
+
+修改文件中的配置参数部分如下
+
+```c++
+struct video_config {
+    bool onboard_imu = true;// 使用内部IMU
+    bool extern_imu = false;// 使用外部IMU,TODO 
+    std::string imu_name = "imu_1";
+
+    // 相机名称 + 设备ID
+    std::pair<std::string, int> CAM3_Video = {"left_cam",  0}; // 0 代表设备为 /dev/video0 
+    std::pair<std::string, int> CAM4_Video = {"right_cam", -1};
+    std::pair<std::string, int> CAM1_Video = {"front_cam", -1};
+    std::pair<std::string, int> CAM2_Video = {"rear_cam", -1}; // -1 代表没有
+
+    // 通信方式
+    int type = 0; // 0 --> 串口通信  1 --> 网口通信
+    std::string uart_dev = "/dev/ttyACM0";
+    std::string net_ip = "192.168.1.188";
+    int net_port = 8888;
+};
+```
+
+根据需要选择
+1. 通信方式和参数
+2. 连接的相机的位置，设备名称
+
+修改之后，重新编译并运行SDK 
+
+```shell
+# 设备权限(选择串口同步才需要）
+sudo chmod 777 /dev/ttyACM*
+# 进入编译目录
+cd SimpleSensorSync/build
+# 编译
+make -j
+# 运行ROS1 SDK 
+./example/VideoCam/video_cam_ros
+# 运行ROS2 SDK 
+./example/VideoCam/video_cam_ros2
+```
+
+#### 同步结果验证
+
+
+### 3.2 MID360和多个USB免驱相机同步
+
+### 3.3 MID360和多个USB免驱相机同步——FAST-LIVO 方式
+
+### 3.4 多个工业相机与同步板的IMU构成VIO系统
+
+### 3.5 MID360和多个工业相机同步
+
+### 3.6 MID360和多个工业相机同步——FAST-LIVO 方式
+
+### 3.7 多个工业相机和脉冲触发的外部IMU同步
+
+
+
 
 ## 基础例程
 ### 运行精简版本Demo
