@@ -123,6 +123,8 @@ make -j
 
 运行SDK后，按照[之前的教程](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E9%9B%B7%E8%BE%BE%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%B5%81%E7%A8%8B)验证雷达是否正确同步即可。
 
+之后正常运行对应的雷达驱动即可。
+
 这种同步方式对雷达的同步满足大多数的同步应用需求，其**时间戳信号来源是一致的，但是并不是在同一时刻采集的。**
 而特殊的FAST-LIVO同步方式将在下面描述。
 
