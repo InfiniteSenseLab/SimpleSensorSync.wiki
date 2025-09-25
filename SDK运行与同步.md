@@ -119,7 +119,7 @@ make -j
 
 **准备工作**
 
-1. 正确接线并且设置的相机触发频率为**10Hz**,并且用上位机软件观察，[确保相机正确触发](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E7%9B%B8%E6%9C%BA%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%96%B9%E6%B3%95)。
+1. 正确接线并且设置的相机触发频率为指定频率,并且用上位机软件观察，[确保相机正确触发](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E7%9B%B8%E6%9C%BA%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%96%B9%E6%B3%95)。
 2. 正确接线，运行同步板提供的SDK, 打开雷达上位机软件后，出现[GPS同步的标识](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E9%9B%B7%E8%BE%BE%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%B5%81%E7%A8%8B)
 
 **相机同步**
