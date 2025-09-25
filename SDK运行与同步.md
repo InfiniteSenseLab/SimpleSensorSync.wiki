@@ -117,11 +117,20 @@ make -j
 
 ### 3.2 MID360和多个USB免驱相机同步
 
+**准备工作**
+
+1. 正确接线并且设置的相机触发频率为**10Hz**,并且用上位机软件观察，[确保相机正确触发](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E7%9B%B8%E6%9C%BA%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%96%B9%E6%B3%95)。
+2. 正确接线，运行同步板提供的SDK, 打开雷达上位机软件后，出现[GPS同步的标识](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E9%9B%B7%E8%BE%BE%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%B5%81%E7%A8%8B)
+
+**相机同步**
+
 首先参考，[3.1 多个USB免驱相机与同步板的IMU构成VIO系统](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/SDK%E8%BF%90%E8%A1%8C%E4%B8%8E%E5%90%8C%E6%AD%A5#31-%E5%A4%9A%E4%B8%AAusb%E5%85%8D%E9%A9%B1%E7%9B%B8%E6%9C%BA%E4%B8%8E%E5%90%8C%E6%AD%A5%E6%9D%BF%E7%9A%84imu%E6%9E%84%E6%88%90vio%E7%B3%BB%E7%BB%9F)，完成相机的同步功能。
 
 **唯一不同的在于配置参数中将内部IMU禁用**。 也就是`bool onboard_imu = true;// 使用内部IMU` 修改为 `false`。我们建议使用MID360内部的IMU传感器而不是板载的IMU。
 
-运行SDK后，按照[之前的教程](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E9%9B%B7%E8%BE%BE%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%B5%81%E7%A8%8B)验证雷达是否正确同步即可。
+**雷达同步**
+
+运行SDK后，相机则可以正常同步。雷达的同步也必须要保持此SDK的运行。
 
 之后正常运行对应的雷达驱动即可。
 
