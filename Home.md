@@ -42,6 +42,9 @@
 - PPS+PPS同步协议
 - JSON反馈数据协议
 
-### [Python](python及python说明)
+### [Python](PythonSDK)
+- 脚本同步机制
+- 可视化界面
+
 
 
