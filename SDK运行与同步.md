@@ -12,13 +12,20 @@
 
 > 注意 ！！！！：一旦同步板在硬件上接了网口，串口的功能将会被禁用，直到断电重启。因此如果同时接入网口和串口，只会使用网口，并且只能使用网口对应的SDK。
 
+不同的通信方式通过后面SDK配置参数进行选择。
+
 ## 1.2 网口的配置方法
 
-当网线插入同步板后,同步板重新上电后会**自动使用网口传输信息**.
+如果你选择网口进行通信的话，则需要对网口进行一定的配置。首先用网线连接同步板和所使用的上位机电脑，确保网口上的LED灯出现闪烁。
+
+当网线插入同步板后, 然后**同步板重新上电**后会**自动使用网口传输信息**.
+
 如果同步板IP配置为192.168.1.188.则可以通过ping查看网口配置是否成功或者同步板是否在线.
-```
+
+```shell
  ping 192.168.1.188
 ```
+
 用户可以使用nc指令查看上传的数据，Linux中nc命令是一个功能强大的网络工具，全称是netcatz.  
 
 ``` bash
@@ -45,13 +52,31 @@ make -j
 
 > 如果git clone 命令报错，无法下载。可以直接在[本项目](https://github.com/InfiniteSenseLab/SimpleSensorSync) 页面中的Code/Download ZIP 按键下载。
 
-# 3. 使用示例
+# 3. SDK使用方法
 
-由于不同的传感器同步组合较多，我们提供一些常用的示例参考。满足如下传感器同步需求的可以直接跳转到对应部分，我们也会不断更新，以提供更多的解决方案示例。
+由于不同的传感器同步组合较多，我们提供一些关于SDK使用的一些基本的流程以及常用的示例参考，便于使用。
+
+## 3.1 基本概念
+
+我们的SDK提供三个主要的功能：
+
+1. 采集并发布IMU数据
+2. 获取相机触发时刻
+3. 采集相机图像并发布
+
+因此，对于一个VIO系统来说，仅运行我们SDK即可获得同步好的图像、IMU数据。如果需要同步激光雷达则需要在我们的SDK基础上额外运行对应厂商的雷达驱动才行。
+
+对于不同的相机、IMU，需要运行不同的SDK，我们针对市面上主流的相机型号和部分IMU型号提供了支持，并整理成为示例。
+
+> 目前依旧存在部分的相机、IMU不支持，需要在我们提供的示例上进行一些C++的二次开发，硬件上都是支持的。
+
+## 3.2 使用示例
+
+满足如下传感器同步需求的可以直接跳转到对应部分，我们也会不断更新，以提供更多的解决方案示例。
 
 使用示例
 1. 多个USB免驱相机与同步板的IMU构成VIO系统
-2. MID360和多个USB免驱相机同步
+2. MID360/速腾雷达和多个USB免驱相机同步
 3. MID360和多个USB免驱相机同步——FAST-LIVO 方式
 4. 多个工业相机与同步板的IMU构成VIO系统
 5. MID360和多个工业相机同步
@@ -65,13 +90,11 @@ TODO
 
 > 对于在使用示例之外的同步需求，都是能够满足的。这是由于我们的SDK是开源的、支持二次开发的，因此需要用户具有一定的开发能力。如果有需要可以联系对应的技术支持，我们也会在不断满足用户的需求的同时扩展我们的示例库。
 
-## 同步示例
-
 ### 3.1 多个USB免驱相机与同步板的IMU构成VIO系统
 
 如果使用ROS1操作系统，打开 `example/VideoCam/main_ros.cpp` 文件，若使用ROS2操作系统则打开 `example/VideoCam/main_ros2.cpp`文件。
 
-修改文件中的配置参数部分如下
+在文件的开头包含如下配置代码，需要修改文件中的配置参数如下
 
 ```c++
 struct video_config {
@@ -95,8 +118,21 @@ struct video_config {
 
 根据需要选择
 1. 通信方式和参数
-2. 连接的相机的位置，设备名称
+```c++
+    int type = 0; // 0 --> 串口通信  1 --> 网口通信
+    std::string uart_dev = "/dev/ttyACM0"; // 串口的设备名称
+    std::string net_ip = "192.168.1.188";  // 网口的地址，和配置参数一致
+    int net_port = 8888;  // 网口的端口，和配置参数一致
+```
 
+2. 连接的相机的位置，设备名称
+```c++
+    // 相机名称 + 设备ID
+    std::pair<std::string, int> CAM3_Video = {"left_cam",  0};  //  0 代表设备为 /dev/video0 , USB 相机特有的设备名称
+    std::pair<std::string, int> CAM4_Video = {"right_cam", -1}; // -1 代表没有
+    std::pair<std::string, int> CAM1_Video = {"front_cam", -1}; // -1 代表没有
+    std::pair<std::string, int> CAM2_Video = {"rear_cam", -1};  // -1 代表没有
+```
 修改之后，重新编译并运行SDK 
 
 ```shell
@@ -115,24 +151,43 @@ make -j
 #### 同步结果验证
 
 
-### 3.2 MID360和多个USB免驱相机同步
+### 3.2 MID360/速腾雷达和多个USB免驱相机同步
+
+> 本小节的示例展示的是最常见的同步方式，如果你不确定自己需要的同步方式和FAST-LIVO方式的区别，则使用本小节的同步方法即可。
 
 **准备工作**
 
 1. 正确接线并且设置的相机触发频率为指定频率,并且用上位机软件观察，[确保相机正确触发](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E7%9B%B8%E6%9C%BA%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%96%B9%E6%B3%95)。
-2. 正确接线，运行同步板提供的SDK, 打开雷达上位机软件后，出现[GPS同步的标识](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E9%9B%B7%E8%BE%BE%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%B5%81%E7%A8%8B)
+2. 正确接线，运行同步板提供的SDK, 打开对应雷达上位机软件后，出现[GPS同步的标识](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/%E4%BC%A0%E6%84%9F%E5%99%A8%E6%8E%A5%E7%BA%BF%E5%9B%BE%E9%89%B4#%E9%9B%B7%E8%BE%BE%E5%90%8C%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%B5%81%E7%A8%8B)
 
 **相机同步**
 
 首先参考，[3.1 多个USB免驱相机与同步板的IMU构成VIO系统](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/SDK%E8%BF%90%E8%A1%8C%E4%B8%8E%E5%90%8C%E6%AD%A5#31-%E5%A4%9A%E4%B8%AAusb%E5%85%8D%E9%A9%B1%E7%9B%B8%E6%9C%BA%E4%B8%8E%E5%90%8C%E6%AD%A5%E6%9D%BF%E7%9A%84imu%E6%9E%84%E6%88%90vio%E7%B3%BB%E7%BB%9F)，完成相机的同步功能。
 
-**唯一不同的在于配置参数中将内部IMU禁用**。 也就是`bool onboard_imu = true;// 使用内部IMU` 修改为 `false`。我们建议使用MID360内部的IMU传感器而不是板载的IMU。
+如果你使用的雷达包含IMU数据，那么我们建议采用雷达内置的IMU，而不是我们提供的板载IMU。这二者的区别
+**唯一不同的在于配置参数中将内部IMU禁用**。 也就是`bool onboard_imu = true;// 使用内部IMU` 修改为 `false`。
+
+> 注意：修改参数后，需要重新编译SDK，然后运行SDK。
+
+```shell
+# 设备权限(选择串口同步才需要）
+sudo chmod 777 /dev/ttyACM*
+# 进入编译目录
+cd SimpleSensorSync/build
+# 编译
+make -j
+# 运行ROS1 SDK 
+./example/VideoCam/video_cam_ros
+# 运行ROS2 SDK 
+./example/VideoCam/video_cam_ros2
+```
+
 
 **雷达同步**
 
 运行SDK后，相机则可以正常同步。雷达的同步也必须要保持此SDK的运行。
 
-之后正常运行对应的雷达驱动即可。
+之后根据你使用的雷达，正常运行对应的雷达驱动即可实现相机、IMU和雷达的正确同步。
 
 这种同步方式对雷达的同步满足大多数的同步应用需求，其**时间戳信号来源是一致的，但是并不是在同一时刻采集的。**
 而特殊的FAST-LIVO同步方式将在下面描述。
@@ -154,7 +209,7 @@ FAST-LIVO 的同步方式是特殊的，其要求时间戳信号来源是一致�
 
 如果使用ROS1操作系统，打开 `example/VideoCam_LVI/main_ros.cpp` 文件，若使用ROS2操作系统则打开 `example/VideoCam2_LVI/main_ros2.cpp`文件。
 
-参考 [3.2 MID360和多个USB免驱相机同步](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/SDK%E8%BF%90%E8%A1%8C%E4%B8%8E%E5%90%8C%E6%AD%A5#32-mid360%E5%92%8C%E5%A4%9A%E4%B8%AAusb%E5%85%8D%E9%A9%B1%E7%9B%B8%E6%9C%BA%E5%90%8C%E6%AD%A5) 修改配置参数。
+参考 [3.2 MID360/速腾雷达和多个USB免驱相机同步](https://github.com/InfiniteSenseLab/SimpleSensorSync/wiki/SDK%E8%BF%90%E8%A1%8C%E4%B8%8E%E5%90%8C%E6%AD%A5#32-mid360%E5%92%8C%E5%A4%9A%E4%B8%AAusb%E5%85%8D%E9%A9%B1%E7%9B%B8%E6%9C%BA%E5%90%8C%E6%AD%A5) 修改配置参数。
 
 重新编译SDK并运行
 
