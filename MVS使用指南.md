@@ -23,6 +23,6 @@ MVS介绍 MVS是工业相机客户端，是为调试工业相机开发的软件�
 ![2bb61b82a0b104dd8f1b11909544b79e](https://github.com/user-attachments/assets/1643cefe-862a-4b98-b213-88ea2cc65c02)
 
 # 检查触发帧率
-
+如果同步板触发帧率与相机帧率相同，则表示触发是正常的。如果帧率抵御相机帧率，则需要检查相机配置与网络传输的延迟等相关问题。
 ![4b012fbf2e327bd3966e20f0f1099826](https://github.com/user-attachments/assets/a1d04470-e84e-4d09-b978-50de6b38a60d)
 
