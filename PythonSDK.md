@@ -1,6 +1,5 @@
 <img width="1291" height="564" alt="image" src="https://github.com/user-attachments/assets/6787bf44-0433-4cee-9843-9e48ebab3e41" />
-# SimpleSensorSync Python 使用文档 
-
+ 
 ## 概述
 
 SimpleSensorSync Python是一个多传感器同步监控系统，支持通过网络（UDP）或串口（USB）连接传感器设备，实现实时数据采集、触发监控和时间同步。
@@ -121,27 +120,6 @@ python main.py
     "serial_baudrate": 115200
 }
 ```
-
-## PTP 时间同步协议
-
-系统采用简化的 PTP（Precision Time Protocol）进行时间同步：
-
-1. 主机发送 `t1` 时间戳（发送时刻）
-2. 从机回复 `t2, t3` 时间戳
-3. 从机接收主机响应 `t4`
-4. 计算网络延迟和时钟偏移
-
-```
-主机                          从机
-  │─────── sync (t1) ────────►│
-  │◄──── delay_req (t2) ──────│
-  │─────── sync (t3) ─────────►│
-  │◄───── delay_resp ─────────│
-
-delay = (t4 - t1 + t2 - t3) / 2
-offset = (t2 - t1 - t3 + t4) / 2
-```
-
 ## API 参考
 
 ### Synchronizer
