@@ -47,5 +47,5 @@
 
 ---
 
-> [📝 English Page (英文页面)](Home-EN)
+> [📝 English Page](Home-EN)
 
